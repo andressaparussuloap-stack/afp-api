@@ -1,14 +1,16 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from app.chatbot import responder
 
 app = FastAPI(
     title="AFP AI API",
-    description="API de Inteligência Artificial da AFP Studio",
     version="1.0.0"
 )
 
 class Mensagem(BaseModel):
+    usuario: str
     mensagem: str
+
 
 @app.get("/")
 def inicio():
@@ -17,10 +19,17 @@ def inicio():
         "empresa": "AFP Studio"
     }
 
+
 @app.post("/chat")
-def chat(mensagem: Mensagem):
+def chat(msg: Mensagem):
+
+    resposta = responder(
+        msg.usuario,
+        msg.mensagem
+    )
+
     return {
-        "pergunta": mensagem.mensagem,
-        "resposta": f"Olá! Você disse: {mensagem.mensagem}"
+        "usuario": msg.usuario,
+        "pergunta": msg.mensagem,
+        "resposta": resposta
     }
-    
