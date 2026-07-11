@@ -7,6 +7,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 class Mensagem(BaseModel):
     usuario: str
     mensagem: str
@@ -16,20 +17,19 @@ class Mensagem(BaseModel):
 def inicio():
     return {
         "status": "online",
-        "empresa": "AFP Studio"
+        "empresa": "AFP Studio",
+        "api": "AFP AI API"
     }
 
 
 @app.post("/chat")
 def chat(msg: Mensagem):
 
-    resposta = responder(
-        msg.usuario,
-        msg.mensagem
-    )
+    resposta = responder(msg.mensagem)
 
     return {
         "usuario": msg.usuario,
         "pergunta": msg.mensagem,
-        "resposta": resposta
+        "resposta": resposta,
+        "status": "sucesso"
     }
