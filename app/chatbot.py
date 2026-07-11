@@ -2,6 +2,7 @@ from groq import Groq
 from dotenv import load_dotenv
 import os
 from app.services.memoria import obter_historico
+from app.services.conversa_service import salvar_conversa
 
 load_dotenv()
 
@@ -9,7 +10,7 @@ client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-def responder(texto: str, usuario: str):
+def responder(usuario:str, texto:str):
 
     historico = obter_historico(usuario)
 
@@ -29,5 +30,7 @@ def responder(texto: str, usuario: str):
         "role": "assistant",
         "content": mensagem
     })
+
+    salvar_conversa(usuario, texto, mensagem)
 
     return mensagem
