@@ -1,0 +1,48 @@
+AFP AI API
+
+API de Inteligência Artificial desenvolvida com Python e FastAPI
+
+Sobre o projeto
+
+O AFP AI API é um projeto pessoal de desenvolvimento Back-End, criado com o objetivo de explorar a construção de APIs utilizando Python e FastAPI, além de implementar recursos relacionados à Inteligência Artificial e autenticação de usuários.
+
+O projeto faz parte da minha jornada de desenvolvimento na área de Tecnologia da Informação, permitindo aplicar conhecimentos de programação, integração de tecnologias e estruturação de aplicações.
+
+Tecnologias utilizadas
+
+- Python
+- FastAPI
+- JWT (JSON Web Token)
+- SQLAlchemy
+- PostgreSQL (dependendo da integração efetivamente implementada)
+- Groq
+- Pydantic
+
+Funcionalidades identificadas
+
+- Estruturação de uma API com FastAPI.
+- Endpoint para interação com chat.
+- Validação de dados utilizando modelos Pydantic.
+- Implementação inicial de geração de tokens JWT.
+- Definição de expiração de tokens.
+- Organização de módulos de autenticação.
+
+Objetivos de desenvolvimento
+
+- Aprimorar conhecimentos em Python.
+- Desenvolver aplicações Back-End.
+- Trabalhar com autenticação e segurança.
+- Explorar integrações com Inteligência Artificial.
+- Aplicar conceitos de desenvolvimento de APIs REST.
+
+Autora
+
+Andressa Parussulo
+
+Estudante de Ciência da Computação | Desenvolvedora em formação.
+
+"GitHub" (https://github.com/andressaparussuloap-stack)
+
+---
+
+Projeto pessoal desenvolvido para fins de aprendizado e evolução profissional em Tecnologia da Informação.
